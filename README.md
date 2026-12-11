@@ -29,15 +29,16 @@ Los cinco archivos principales están en la raíz. `recursos/assets/` contiene i
 
 ## Datos
 
-- `recursos/data.json`: conteos por año y entidad y serie de percepción nacional.
-- `recursos/herramientas/prepare_data.py`: agrega exclusivamente Feminicidio / Mujer, conserva los 32 estados, contrasta los totales 2015–2025 con el informe y añade las cifras estatales de 2026 transcritas de la página 11.
-- SESNSP: base histórica estatal actualizada en septiembre de 2026. El corte de 2026 incluye enero–septiembre. Cambio metodológico en enero de 2026.
-- INEGI: ENVIPE 2026, presentación nacional, página 38. Mujeres de 18 años y más que perciben inseguridad en su entidad. Indicador nacional, incluso en vista estatal. Referencia temporal de percepción en el mismo año de la encuesta.
-- Cada punto es una unidad de un agregado, sin identidad individual. Los puntos no son personas identificadas ni las conexiones relaciones entre ellas.
-- La mancha roja afecta la proporción del conjunto de puntos correspondiente al indicador. No implica que las víctimas sean la población de la encuesta.
-- Yo te nombro se enlaza como documentación ciudadana complementaria, sin mezclar universos estadísticos.
+Revisión: 11 de diciembre de 2026. Corte estadístico: septiembre de 2026.
 
-Fuentes completas en el diálogo de metodología de la aplicación.
+- Totales nacionales 2015–2026: [SESNSP, página 10](https://www.gob.mx/cms/uploads/attachment/file/1020106/Info-delict-violencia_contra_las_mujeres_Sep26.pdf#page=10).
+- Desglose estatal únicamente de enero–septiembre de 2026: mismo informe, página 11.
+- Percepción nacional de mujeres de 18 años y más: [ENVIPE 2026, página 38](https://www.inegi.org.mx/contenidos/programas/envipe/2026/doc/envipe2026_presentacion_nacional.pdf#page=38).
+- Se retiraron las cifras estatales 2015–2025 al no poder contrastar el archivo original en esta revisión. Se representan con null, nunca con cero. La vista estatal no ofrece acumulados históricos.
+- No se publican identidades individuales ni alias. Los cinco casos previos se retiraron por falta de enlaces a fichas individuales verificables.
+- Cada punto es una unidad del conteo. Sus posiciones y conexiones son recursos gráficos, no ubicaciones ni relaciones reales. layoutGroup solo organiza el dibujo nacional, no atribuye entidad a un registro histórico.
+- La percepción sigue siendo nacional en todas las vistas y no corresponde a las víctimas del conteo.
+- Fuentes y fecha de revisión incluidas en recursos/data.json.
 
 ## Tipografía y visual
 
@@ -65,13 +66,10 @@ Al seleccionar una entidad, la cámara gráfica amplía 2,7 veces una región de
 ### Movimiento y percepción
 Atlas plano sin rotación ni perspectiva 3D. El pellizco y el desplazamiento del touchpad, o la rueda del mouse, controlan el zoom sobre el cursor. Al ampliar, arrastrar desplaza la red dentro de límites que evitan perderla fuera de pantalla. Las teclas +/− funcionan con la red enfocada; ↺ restablece la vista. Los pulsos y la animación de entrada se conservan. La mancha nace detrás del centro y atenúa los puntos sin ocultarlos.
 
-El tejido respira y se desplaza suavemente en 2D, sin perspectiva ni rotación. La pausa congela esta animación; movimiento reducido la desactiva. Los nombres reales incorporados se documentan en la sección Nombres dentro del atlas.
+El tejido respira y se desplaza suavemente en 2D, sin perspectiva ni rotación. La pausa congela esta animación; movimiento reducido la desactiva. Los puntos no contienen nombres.
 
-### Nombres dentro del atlas
-Se retiraron la tercera pestaña y los mapas incrustados. Cinco casos de 2016 fueron verificados manualmente en las fichas públicas de Yo te nombro y se muestran como puntos con contorno en el tejido existente. `recursos/js/documented.js` conserva nombre, entidad, municipio, año y referencia. No son unidades identificadas del SESNSP ni se suman a los contadores. Se retiraron los nombres ficticios. La descarga KML pública devolvió HTTP 403; no se importó la base completa.
-
-### Prueba de nombres y lectura
-Los puntos agregados muestran alias ficticios estables en ambos modos, con nota discreta de 8 px. Los cinco nombres reales conservan su fuente. Los alias no se exportan como datos oficiales. La ondulación y respiración avanzan al 20% de su velocidad anterior; al consultar una ficha se congelan el tejido y la entrada de partículas, mientras la luz continúa. Una tolerancia de selección evita perder el punto por movimientos pequeños del cursor. Escape cierra la ficha.
+### Lectura de puntos
+Las fichas indican año y alcance del agregado, sin nombres. El desglose por entidad solo se muestra para 2026. La consulta de un punto conserva la pausa del tejido.
 
 ### Tercera pantalla: reflexión y proceso
 Desde «Reflexión», un botón negro con borde y texto rojos en la barra inferior del atlas, separado de «Fuentes» (borde blanco y fondo negro) se abre el cierre: reflexión completa, textura neuronal a baja opacidad y cuatro accesos circulares numerados con contorno blanco y halo rojo al interactuar. Cada círculo abre una ventana modal sobre la reflexión, que permanece visible detrás con desenfoque. Permite avanzar, retroceder y cerrar con ×, Escape o clic fuera; el foco vuelve al botón de origen. Los círculos retoman el lenguaje visual de los casos del atlas. Se mantienen Allteco y Mozaic Geo. En móvil, los círculos aparecen debajo de la lectura.

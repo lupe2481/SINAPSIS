@@ -1,12 +1,12 @@
 import {areaThreshold} from './recursos/js/stain-area.js';
 import {createHandState,resetHandYear,readHand} from './recursos/js/hand-state.js?v=hold';
 import {stateAtPosition} from './recursos/js/state-hit.js';
-import {demoName,advanceMotionClock} from './recursos/js/demo-names.js';
+import {advanceMotionClock} from './recursos/js/demo-names.js';
 import {documentedCases} from './recursos/js/documented.js';
 import {breathing, ambientPoint, fiberWave} from './recursos/js/ambient.js';
 import {project, zoomAt, panBy, boundView, clamp, stainScore} from './recursos/js/view.js';
 import {grayForYear, enterParticles, stepParticles, recordEntry, makeExit, stepExit} from './recursos/js/motion.js';
-const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('es-MX');
+const $=s=>document.querySelector(s), fmt=n=>n==null?'No disponible':n.toLocaleString('es-MX');
 let data;
 try{const response=await fetch('./recursos/data.json');if(!response.ok)throw Error();data=await response.json()}catch(e){$('#loading').textContent='No se pudieron cargar los datos. Recarga la página.';throw e}
 const neuralImage=new Image();neuralImage.src='./recursos/assets/neuronal-reference.svg';await neuralImage.decode();
@@ -22,18 +22,22 @@ let year=2026,mode='national',selected='all',W=0,H=0,dpr=1,zoom=1,paused=matchMe
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed=381;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 const all=[];let id=0;
-for(const state of data.states){seed=state.id*15731;for(let y=2015;y<=2026;y++){for(let i=0;i<data.years[y].states[state.id];i++){const a=rand()*Math.PI*2,r=Math.sqrt(rand());all.push({id:id++,state:state.id,year:y,u:Math.cos(a)*r,v:Math.sin(a)*r,jitter:rand(),x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1})}}}
-for(const [index,record] of documentedCases.entries()){const jitter=((index+1)*.61803398875)%1;all.push({id:100000+index,state:record.state,year:record.year,record,jitter,u:0,v:0,x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1})}
+// Historical totals have no verified state breakdown. layoutGroup is visual only.
+for(let y=2015;y<=2026;y++){
+ const counts=data.years[y].states;
+ const units=counts?data.states.flatMap(s=>Array.from({length:counts[s.id]},()=>s.id)):Array(data.years[y].total).fill(null);
+ for(const state of units){const layoutGroup=state||1+(id%32),a=rand()*Math.PI*2,r=Math.sqrt(rand());all.push({id:id++,state,layoutGroup,year:y,u:Math.cos(a)*r,v:Math.sin(a)*r,jitter:rand(),x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1})}
+}
 for(let y=2015;y<=2026;y++){const b=document.createElement('button');b.textContent=y;b.dataset.year=y;b.setAttribute('aria-label',`Año ${y}${y===2026?', enero a septiembre':''}`);b.onclick=()=>changeYear(y);$('#years').append(b)}
 const stateCrops=data.states.map((state,i)=>({cx:Math.max(.24,Math.min(.78,(i%8+.5)/8)),cy:Math.max(.28,Math.min(.76,(Math.floor(i/8)+.5)/4))}));
 const stateFibers=stateCrops.map(c=>fibers.filter(p=>Math.abs(p.x-c.cx)<.14&&Math.abs(p.y-c.cy)<.15));
-for(const p of all){const pool=fiberGroups[p.state-1].length?fiberGroups[p.state-1]:fibers;const a=pool[Math.floor(p.jitter*pool.length)];const local=stateFibers[p.state-1].length?stateFibers[p.state-1]:fibers;const b=local[(p.id*7919)%local.length];p.nx=a.x+(p.jitter-.5)*.008;p.ny=a.y+Math.sin(p.id)*.004;p.sx=b.x+(p.jitter-.5)*.005;p.sy=b.y+Math.sin(p.id)*.004;const overview=fibers[(p.id*7919)%fibers.length];p.ox=overview.x+(p.jitter-.5)*.004;p.oy=overview.y+Math.sin(p.id)*.002}
+for(const p of all){const pool=fiberGroups[p.layoutGroup-1].length?fiberGroups[p.layoutGroup-1]:fibers;const a=pool[Math.floor(p.jitter*pool.length)];const local=stateFibers[p.layoutGroup-1].length?stateFibers[p.layoutGroup-1]:fibers;const b=local[(p.id*7919)%local.length];p.nx=a.x+(p.jitter-.5)*.008;p.ny=a.y+Math.sin(p.id)*.004;p.sx=b.x+(p.jitter-.5)*.005;p.sy=b.y+Math.sin(p.id)*.004;const overview=fibers[(p.id*7919)%fibers.length];p.ox=overview.x+(p.jitter-.5)*.004;p.oy=overview.y+Math.sin(p.id)*.002}
 
 for(const s of data.states){const o=document.createElement('option');o.value=s.id;o.textContent=s.name;$('#state-select').append(o)}
 function currentState(){return data.states.find(s=>s.id===Number(selected))}
-function accumulated(state){let n=0;for(let y=2015;y<=year;y++)n+=state?data.years[y].states[state]:data.years[y].total;return n}
+function accumulated(state){if(state)return null;let n=0;for(let y=2015;y<=year;y++)n+=state?data.years[y].states[state]:data.years[y].total;return n}
 function updateCohortLegend(){const key=$('#cohort-key');if(!key)return;key.innerHTML='';for(let y=onlyYear?year:2015;y<=year;y++){const item=document.createElement('span'),g=grayForYear(y);item.innerHTML=`<i style="background:rgb(${g},${g},${g})"></i>${y}`;key.append(item)}}
-function updateUI(){const state=currentState();$('#year').textContent=year;$('#annual').textContent=fmt(state?data.years[year].states[state.id]:data.years[year].total);$('#annual-label').textContent=year===2026?'víctimas · enero a septiembre':'víctimas registradas en el año';$('#scope').textContent=state?'VISTA ESTATAL':'REPÚBLICA MEXICANA';$('#total').textContent=fmt(accumulated(state?.id));$('#total-label').textContent='Acumulado desde 2015';$('#partial').hidden=year!==2026||mode==='states';$('#state-panel').hidden=mode!=='states';$('#state-name').replaceChildren(...(state?.name||'32 entidades').split(' ').flatMap((word,i)=>{const span=document.createElement('span');span.textContent=word;return i?[document.createTextNode(' '),span]:[span]}));$('#all-states').hidden=selected==='all';$('#state-select').value=selected;$('#legend-years').textContent=onlyYear?`Solo ${year}`:`2015 — ${year}`;$('#year-filter').textContent=onlyYear?'VER ACUMULADO':'SOLO ESTE AÑO';$('#year-filter').setAttribute('aria-pressed',onlyYear);updateCohortLegend();for(const b of $('#years').children){const active=Number(b.dataset.year)===year;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active)}for(const m of ['national','states']){$('#'+m).classList.toggle('active',mode===m);$('#'+m).setAttribute('aria-pressed',mode===m)}$('#fear-value').innerHTML=`${data.years[year].perception.toFixed(1)}<span>%</span>`;$('#fear-period').textContent=`INEGI · ENVIPE ${year} · dato nacional`;$('#pause').setAttribute('aria-pressed',paused);$('#pause').textContent=paused?'▷':'Ⅱ';fitStateText()}
+function updateUI(){const state=currentState();$('#year-filter').disabled=mode==='states';$('.total').hidden=mode==='states';$('#year').textContent=year;$('#annual').textContent=fmt(state?data.years[year].states[state.id]:data.years[year].total);$('#annual-label').textContent=year===2026?'víctimas · enero a septiembre':'víctimas registradas en el año';$('#scope').textContent=state?'VISTA ESTATAL':'REPÚBLICA MEXICANA';$('#total').textContent=fmt(accumulated(state?.id));$('#total-label').textContent='Acumulado desde 2015';$('#partial').hidden=year!==2026||mode==='states';$('#state-panel').hidden=mode!=='states';$('#state-name').replaceChildren(...(state?.name||'32 entidades').split(' ').flatMap((word,i)=>{const span=document.createElement('span');span.textContent=word;return i?[document.createTextNode(' '),span]:[span]}));$('#all-states').hidden=selected==='all';$('#state-select').value=selected;$('#legend-years').textContent=onlyYear?`Solo ${year}`:`2015 — ${year}`;$('#year-filter').textContent=onlyYear?'VER ACUMULADO':'SOLO ESTE AÑO';$('#year-filter').setAttribute('aria-pressed',onlyYear);updateCohortLegend();for(const b of $('#years').children){const active=Number(b.dataset.year)===year;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',active);b.disabled=mode==='states'&&Number(b.dataset.year)!==2026}for(const m of ['national','states']){$('#'+m).classList.toggle('active',mode===m);$('#'+m).setAttribute('aria-pressed',mode===m)}$('#fear-value').innerHTML=`${data.years[year].perception.toFixed(1)}<span>%</span>`;$('#fear-period').textContent=`INEGI · ENVIPE ${year} · dato nacional`;$('#pause').setAttribute('aria-pressed',paused);$('#pause').textContent=paused?'▷':'Ⅱ';fitStateText()}
 function fitStateText(){
  const panel=$('#state-panel'),title=$('#state-name');if(panel.hidden)return;
  title.style.fontSize='';panel.style.top='';
@@ -121,9 +125,9 @@ function rebuild(animate=true,preserve=false,previousYear=2014){const previousPo
  settling=newCount?180:0;prepareFibers(preserve?previousYear:2014);
  prepareStain();fearSorted=[...points].sort((a,b)=>fearScore(a)-fearScore(b));hover=null;$('#tooltip').hidden=true;updateUI();}
 
-function changeYear(y){y=Math.max(2015,Math.min(2026,y));if(y===year)return;const previousYear=year;year=y;document.dispatchEvent(new Event('sinapsis:filter-change'));setFear(false);fearProgress=0;resetHandYear(handState);if(stream)$('#camera-status').textContent=handState.waiting?'Nuevo año: cierra el puño o retira la mano y vuelve a mostrar la palma.':'Nuevo año: muestra la palma para ver la percepción.';rebuild(onlyYear||y>previousYear,!onlyYear,previousYear)}
-function setMode(m){mode=m;selected='all';zoom=1;resetView();setFear(false);rebuild()}
-$('#year-filter').onclick=()=>{onlyYear=!onlyYear;showTip(null);rebuild(true,false)};
+function changeYear(y){if(mode==='states'&&y!==2026)setMode('national');y=Math.max(2015,Math.min(2026,y));if(y===year)return;const previousYear=year;year=y;document.dispatchEvent(new Event('sinapsis:filter-change'));setFear(false);fearProgress=0;resetHandYear(handState);if(stream)$('#camera-status').textContent=handState.waiting?'Nuevo año: cierra el puño o retira la mano y vuelve a mostrar la palma.':'Nuevo año: muestra la palma para ver la percepción.';rebuild(onlyYear||y>previousYear,!onlyYear,previousYear)}
+function setMode(m){mode=m;onlyYear=m==='states';if(m==='states')year=2026;selected='all';zoom=1;resetView();setFear(false);rebuild()}
+$('#year-filter').onclick=()=>{if(mode==='states')return;onlyYear=!onlyYear;showTip(null);rebuild(true,false)};
 function selectState(value){
  if(value===selected)return;
  selected=value;zoom=1;resetView();setFear(false);rebuild();
@@ -205,9 +209,8 @@ function draw(t){frame++;const elapsed=lastFrameTime?Math.min(40,t-lastFrameTime
  else for(let y=0;y<H;y+=2){const h=Math.min(2,H-y),dx=fiberWave(y+h/2,motionClock,H);display.drawImage(woven,0,y*dpr,woven.width,h*dpr,dx,y,W,h)}
  if(hover)positionTip(hover);
  requestAnimationFrame(draw)}
-function showTip(p){if(p&&settling){settling=0;for(const q of points){q.x=q.tx;q.y=q.ty;q.vx=q.vy=0;q.moving=false;q.delay=0}}hover=p;if(!p){$('#tooltip').hidden=true;return}const name=data.states.find(s=>s.id===p.state).name;
- if(p.record){$('#tooltip').innerHTML=`<div class="tip-title">CASO DOCUMENTADO · YO TE NOMBRO</div><div class="demo-person"><strong>${p.record.name}</strong><span>${p.record.source}</span></div><b>${name}</b><br>${p.record.municipality}<br>Año: <b>${p.year}</b><small>Registro de la fuente ciudadana.<br>No se suma al conteo del SESNSP.</small>`}
- else{$('#tooltip').innerHTML=`<div class="tip-title">FICHA DEL ATLAS</div><div class="demo-person"><strong>${demoName(p.id)}</strong><span class="fiction-note">Nombre ficticio · prueba</span></div><b>${name}</b><br>Año: <b>${p.year}</b>${p.year===2026?' · enero–septiembre':''}<small>Entidad y año del conteo SESNSP.</small>`}
+function showTip(p){if(p&&settling){settling=0;for(const q of points){q.x=q.tx;q.y=q.ty;q.vx=q.vy=0;q.moving=false;q.delay=0}}hover=p;if(!p){$('#tooltip').hidden=true;return}const name=p.state?data.states.find(s=>s.id===p.state).name:'México · total nacional';
+ $('#tooltip').innerHTML=`<div class="tip-title">UNIDAD DEL CONTEO · SESNSP</div><b>${name}</b><br>Año: <b>${p.year}</b>${p.year===2026?' · enero–septiembre':''}<small>Dato agregado, sin identidad individual.<br>La posición y las conexiones son una metáfora visual.</small>`;
  positionTip(p);$('#tooltip').insertAdjacentHTML('beforeend','<span class=tip-hint>Esc para cerrar · mueve el cursor para explorar</span>');$('#tooltip').hidden=false}
 function positionTip(p){const pt=screenPoint(p),tw=240,th=235;$('#tooltip').style.left=`${Math.max(10,Math.min(W-tw-10,pt.x+17))}px`;$('#tooltip').style.top=`${Math.max(10,Math.min(H-th-58,pt.y-35))}px`}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};dragged=false;canvas.setPointerCapture(e.pointerId)});
@@ -268,6 +271,7 @@ if(new URLSearchParams(location.search).has('continuar')){
   }
  }catch{}
 }
+if(mode==='states'){year=2026;onlyYear=true}
 resize();rebuild();$('#loading').hidden=true;requestAnimationFrame(draw);
 function saveAtlas(){
  try{sessionStorage.setItem('sinapsis-atlas',JSON.stringify({year,mode,selected,onlyYear,paused}))}catch{}
