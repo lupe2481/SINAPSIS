@@ -28,6 +28,10 @@ for(let y=2015;y<=2026;y++){
  const units=counts?data.states.flatMap(s=>Array.from({length:counts[s.id]},()=>s.id)):Array(data.years[y].total).fill(null);
  for(const state of units){const layoutGroup=state||1+(id%32),a=rand()*Math.PI*2,r=Math.sqrt(rand());all.push({id:id++,state,layoutGroup,year:y,u:Math.cos(a)*r,v:Math.sin(a)*r,jitter:rand(),x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1})}
 }
+for(const [index,record] of documentedCases.entries()){
+ const jitter=((index+1)*.61803398875)%1;
+ all.push({id:100000+index,state:record.state,layoutGroup:1+(index%32),year:record.year,record,jitter,u:0,v:0,x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1});
+}
 for(let y=2015;y<=2026;y++){const b=document.createElement('button');b.textContent=y;b.dataset.year=y;b.setAttribute('aria-label',`Año ${y}${y===2026?', enero a septiembre':''}`);b.onclick=()=>changeYear(y);$('#years').append(b)}
 const stateCrops=data.states.map((state,i)=>({cx:Math.max(.24,Math.min(.78,(i%8+.5)/8)),cy:Math.max(.28,Math.min(.76,(Math.floor(i/8)+.5)/4))}));
 const stateFibers=stateCrops.map(c=>fibers.filter(p=>Math.abs(p.x-c.cx)<.14&&Math.abs(p.y-c.cy)<.15));
@@ -210,7 +214,7 @@ function draw(t){frame++;const elapsed=lastFrameTime?Math.min(40,t-lastFrameTime
  if(hover)positionTip(hover);
  requestAnimationFrame(draw)}
 function showTip(p){if(p&&settling){settling=0;for(const q of points){q.x=q.tx;q.y=q.ty;q.vx=q.vy=0;q.moving=false;q.delay=0}}hover=p;if(!p){$('#tooltip').hidden=true;return}const name=p.state?data.states.find(s=>s.id===p.state).name:'México · total nacional';
- $('#tooltip').innerHTML=`<div class="tip-title">UNIDAD DEL CONTEO · SESNSP</div><b>${name}</b><br>Año: <b>${p.year}</b>${p.year===2026?' · enero–septiembre':''}<small>Dato agregado, sin identidad individual.<br>La posición y las conexiones son una metáfora visual.</small>`;
+ if(p.record){$('#tooltip').innerHTML=`<div class="tip-title">MEMORIA · FUENTE PERIODÍSTICA</div><b>${p.record.name}</b><br>Recuento de ${p.record.year}<small>${p.record.source}<br>Sin entidad especificada en el listado.<br>No se suma al conteo oficial.</small><a href="${p.record.sourceUrl}" target="_blank" rel="noopener">Consultar fuente ↗</a>`}else{$('#tooltip').innerHTML=`<div class="tip-title">UNIDAD DEL CONTEO · SESNSP</div><b>${name}</b><br>Año: <b>${p.year}</b>${p.year===2026?' · enero–septiembre':''}<small>Dato agregado, sin identidad individual.<br>La posición y las conexiones son una metáfora visual.</small>`;}
  positionTip(p);$('#tooltip').insertAdjacentHTML('beforeend','<span class=tip-hint>Esc para cerrar · mueve el cursor para explorar</span>');$('#tooltip').hidden=false}
 function positionTip(p){const pt=screenPoint(p),tw=240,th=235;$('#tooltip').style.left=`${Math.max(10,Math.min(W-tw-10,pt.x+17))}px`;$('#tooltip').style.top=`${Math.max(10,Math.min(H-th-58,pt.y-35))}px`}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};dragged=false;canvas.setPointerCapture(e.pointerId)});
@@ -254,6 +258,15 @@ function publishFearAudio(){
 }
 function setFear(value){if(fear===value)return;fear=value;publishFearAudio();$('#scene').classList.toggle('has-fear',value);fearSorted=[...points].sort((a,b)=>fearScore(a)-fearScore(b));$('#fear-reading').hidden=!fear;$('#manual').textContent=fear?'Ocultar percepción':'Mostrar sin cámara';$('#manual').setAttribute('aria-pressed',fear)}
 $('#perception-button').onclick=()=>{const open=$('#perception-controls').hidden;$('#perception-controls').hidden=!open;$('#perception-button').setAttribute('aria-expanded',open);$('.plus').textContent=open?'−':'+'};$('#manual').onclick=()=>setFear(!fear);
+const memoryDialog=$('#memory');
+$('#names').onclick=()=>memoryDialog.showModal();
+memoryDialog.querySelector('.close').onclick=()=>memoryDialog.close();
+memoryDialog.addEventListener('click',e=>{if(e.target===memoryDialog){const r=memoryDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)memoryDialog.close()}});
+const memoryList=$('#memory-list');
+for(const record of documentedCases){
+ const item=document.createElement('li'),link=document.createElement('a');
+ link.textContent=record.name;link.href=record.sourceUrl;link.target='_blank';link.rel='noopener';item.append(link);memoryList.append(item);
+}
 const dialog=$('#info');$('#sources').onclick=$('#about').onclick=()=>dialog.showModal();dialog.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 let recognizer=null,stream=null,cameraTimer=null,lastVideoTime=-1,handState=createHandState();
 function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;handState=createHandState();lastVideoTime=-1;clearTimeout(cameraTimer);$('#video').srcObject=null;$('#video').hidden=true;$('#camera').innerHTML='Activar cámara <span>↗</span>';$('#camera-status').textContent='Cámara apagada. También puedes usar el control manual.';setFear(false)}
@@ -279,4 +292,4 @@ function saveAtlas(){
 $('#open-closing').addEventListener('click',()=>{saveAtlas();stopCamera()});
 window.addEventListener('pagehide',saveAtlas);
 // Read-only diagnostics for data validation and browser QA.
-window.sinapsis={getState:()=>({year,mode,selected,onlyYear,points:points.length,annual:data.years[year].total,accumulated:accumulated(),fear,perception:data.years[year].perception}),data};
+window.sinapsis={getState:()=>({year,mode,selected,onlyYear,points:points.filter(p=>!p.record).length,documentedPoints:points.filter(p=>p.record).length,annual:data.years[year].total,accumulated:accumulated(),fear,perception:data.years[year].perception}),data};

@@ -48,8 +48,298 @@ function advanceMotionClock(time,elapsed,paused,selected){return paused||selecte
 return {advanceMotionClock};
 })();
 const {documentedCases} = (() => {
-// No individual cases published without a directly verifiable record.
-const documentedCases=[];
+// Selection transcribed from the cited article's Los nombres section.
+// Independent press records; never identified SESNSP units. No inferred location.
+const documentedCases=[
+  {
+    "id": "froji-2022-01",
+    "name": "Abigail Hay",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-02",
+    "name": "Abril Xiomara Méndez",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-03",
+    "name": "Adela Mía Cortes Varela",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-04",
+    "name": "Adriana Barrera Pastrana",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-05",
+    "name": "Adriana Elena Ureña Rodríguez",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-06",
+    "name": "Adriana Janet López Torres",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-07",
+    "name": "Aidé Nelly Torres Zamora",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-08",
+    "name": "Alejandra Flores Ruiz",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-09",
+    "name": "Alejandra Noemí Hernández González",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-10",
+    "name": "Alejandra Zárate Osorno",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-11",
+    "name": "Alma Isabel Ontiveros Romero",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-12",
+    "name": "Alma Paola Zavala Rodríguez",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-13",
+    "name": "Alma Patricia Mejía Velasco",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-14",
+    "name": "Alma Rosa Chávez Jiménez",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-15",
+    "name": "Almendra Blanco Torres",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-16",
+    "name": "América Elena Tenorio Cárdenas",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-17",
+    "name": "Ana Gabriela Castañeda Quiroz",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-18",
+    "name": "Ana Isela Viviana Rodríguez Chávez",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-19",
+    "name": "Ana Julia Oliva Arias",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-20",
+    "name": "Ana Laura López Loaiza",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-21",
+    "name": "Ana Laura Ortiz Posada",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-22",
+    "name": "Ana Luisa Garduño Juárez",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-23",
+    "name": "Ariadna Fernanda López Díaz",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  },
+  {
+    "id": "froji-2022-24",
+    "name": "Debanhi Susana Escobar Bazaldúa",
+    "year": 2022,
+    "state": null,
+    "municipality": null,
+    "source": "FrojiMX · Frida Guerrera",
+    "sourceTitle": "Recuento del infierno y el dolor 2022 · Los nombres",
+    "sourceUrl": "https://froji.mx/feminicidios-recuento-infierno-dolor-2022",
+    "sourcePublishedOn": "2023-02-22",
+    "verifiedOn": "2026-12-11"
+  }
+];
 
 return {documentedCases};
 })();
@@ -209,6 +499,10 @@ for(let y=2015;y<=2026;y++){
  const counts=data.years[y].states;
  const units=counts?data.states.flatMap(s=>Array.from({length:counts[s.id]},()=>s.id)):Array(data.years[y].total).fill(null);
  for(const state of units){const layoutGroup=state||1+(id%32),a=rand()*Math.PI*2,r=Math.sqrt(rand());all.push({id:id++,state,layoutGroup,year:y,u:Math.cos(a)*r,v:Math.sin(a)*r,jitter:rand(),x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1})}
+}
+for(const [index,record] of documentedCases.entries()){
+ const jitter=((index+1)*.61803398875)%1;
+ all.push({id:100000+index,state:record.state,layoutGroup:1+(index%32),year:record.year,record,jitter,u:0,v:0,x:0,y:0,vx:0,vy:0,tx:0,ty:0,r:1});
 }
 for(let y=2015;y<=2026;y++){const b=document.createElement('button');b.textContent=y;b.dataset.year=y;b.setAttribute('aria-label',`Año ${y}${y===2026?', enero a septiembre':''}`);b.onclick=()=>changeYear(y);$('#years').append(b)}
 const stateCrops=data.states.map((state,i)=>({cx:Math.max(.24,Math.min(.78,(i%8+.5)/8)),cy:Math.max(.28,Math.min(.76,(Math.floor(i/8)+.5)/4))}));
@@ -392,7 +686,7 @@ function draw(t){frame++;const elapsed=lastFrameTime?Math.min(40,t-lastFrameTime
  if(hover)positionTip(hover);
  requestAnimationFrame(draw)}
 function showTip(p){if(p&&settling){settling=0;for(const q of points){q.x=q.tx;q.y=q.ty;q.vx=q.vy=0;q.moving=false;q.delay=0}}hover=p;if(!p){$('#tooltip').hidden=true;return}const name=p.state?data.states.find(s=>s.id===p.state).name:'México · total nacional';
- $('#tooltip').innerHTML=`<div class="tip-title">UNIDAD DEL CONTEO · SESNSP</div><b>${name}</b><br>Año: <b>${p.year}</b>${p.year===2026?' · enero–septiembre':''}<small>Dato agregado, sin identidad individual.<br>La posición y las conexiones son una metáfora visual.</small>`;
+ if(p.record){$('#tooltip').innerHTML=`<div class="tip-title">MEMORIA · FUENTE PERIODÍSTICA</div><b>${p.record.name}</b><br>Recuento de ${p.record.year}<small>${p.record.source}<br>Sin entidad especificada en el listado.<br>No se suma al conteo oficial.</small><a href="${p.record.sourceUrl}" target="_blank" rel="noopener">Consultar fuente ↗</a>`}else{$('#tooltip').innerHTML=`<div class="tip-title">UNIDAD DEL CONTEO · SESNSP</div><b>${name}</b><br>Año: <b>${p.year}</b>${p.year===2026?' · enero–septiembre':''}<small>Dato agregado, sin identidad individual.<br>La posición y las conexiones son una metáfora visual.</small>`;}
  positionTip(p);$('#tooltip').insertAdjacentHTML('beforeend','<span class=tip-hint>Esc para cerrar · mueve el cursor para explorar</span>');$('#tooltip').hidden=false}
 function positionTip(p){const pt=screenPoint(p),tw=240,th=235;$('#tooltip').style.left=`${Math.max(10,Math.min(W-tw-10,pt.x+17))}px`;$('#tooltip').style.top=`${Math.max(10,Math.min(H-th-58,pt.y-35))}px`}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};dragged=false;canvas.setPointerCapture(e.pointerId)});
@@ -436,6 +730,15 @@ function publishFearAudio(){
 }
 function setFear(value){if(fear===value)return;fear=value;publishFearAudio();$('#scene').classList.toggle('has-fear',value);fearSorted=[...points].sort((a,b)=>fearScore(a)-fearScore(b));$('#fear-reading').hidden=!fear;$('#manual').textContent=fear?'Ocultar percepción':'Mostrar sin cámara';$('#manual').setAttribute('aria-pressed',fear)}
 $('#perception-button').onclick=()=>{const open=$('#perception-controls').hidden;$('#perception-controls').hidden=!open;$('#perception-button').setAttribute('aria-expanded',open);$('.plus').textContent=open?'−':'+'};$('#manual').onclick=()=>setFear(!fear);
+const memoryDialog=$('#memory');
+$('#names').onclick=()=>memoryDialog.showModal();
+memoryDialog.querySelector('.close').onclick=()=>memoryDialog.close();
+memoryDialog.addEventListener('click',e=>{if(e.target===memoryDialog){const r=memoryDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)memoryDialog.close()}});
+const memoryList=$('#memory-list');
+for(const record of documentedCases){
+ const item=document.createElement('li'),link=document.createElement('a');
+ link.textContent=record.name;link.href=record.sourceUrl;link.target='_blank';link.rel='noopener';item.append(link);memoryList.append(item);
+}
 const dialog=$('#info');$('#sources').onclick=$('#about').onclick=()=>dialog.showModal();dialog.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 let recognizer=null,stream=null,cameraTimer=null,lastVideoTime=-1,handState=createHandState();
 function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;handState=createHandState();lastVideoTime=-1;clearTimeout(cameraTimer);$('#video').srcObject=null;$('#video').hidden=true;$('#camera').innerHTML='Activar cámara <span>↗</span>';$('#camera-status').textContent='Cámara apagada. También puedes usar el control manual.';setFear(false)}
@@ -461,6 +764,6 @@ function saveAtlas(){
 $('#open-closing').addEventListener('click',()=>{saveAtlas();stopCamera()});
 window.addEventListener('pagehide',saveAtlas);
 // Read-only diagnostics for data validation and browser QA.
-window.sinapsis={getState:()=>({year,mode,selected,onlyYear,points:points.length,annual:data.years[year].total,accumulated:accumulated(),fear,perception:data.years[year].perception}),data};
+window.sinapsis={getState:()=>({year,mode,selected,onlyYear,points:points.filter(p=>!p.record).length,documentedPoints:points.filter(p=>p.record).length,annual:data.years[year].total,accumulated:accumulated(),fear,perception:data.years[year].perception}),data};
 
 })().catch(error => { console.error(error); const loading=document.querySelector('#loading'); if(loading){loading.hidden=false;loading.textContent='No se pudo iniciar la experiencia. Recarga la página.';} });

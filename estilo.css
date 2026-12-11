@@ -236,3 +236,12 @@ footer{padding:0 30px;gap:24px}
 .canvas-controls #pause{font-size:13px}
 .motion-hint{right:290px}
 @media(max-width:700px){.motion-hint{right:auto}.closing-navigation .ambient-audio-toggle{padding:0;min-height:30px}}
+
+/* Source links remain usable from mouse and keyboard. */
+#tooltip{pointer-events:auto}
+#tooltip a{display:block;color:#8c1717;margin-top:8px;text-decoration:underline}
+#memory-list{columns:2;column-gap:24px;padding-left:20px}
+#memory-list li{break-inside:avoid;margin:0 0 12px}
+#memory-list a{font-size:14px}
+#names{border:1px solid #aaa;background:#050505;color:#eee;padding:8px 12px;cursor:pointer}
+@media(max-width:600px){#memory-list{columns:1}.footer-actions{flex-wrap:wrap}}

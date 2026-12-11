@@ -35,7 +35,9 @@ Revisión: 11 de diciembre de 2026. Corte estadístico: septiembre de 2026.
 - Desglose estatal únicamente de enero–septiembre de 2026: mismo informe, página 11.
 - Percepción nacional de mujeres de 18 años y más: [ENVIPE 2026, página 38](https://www.inegi.org.mx/contenidos/programas/envipe/2026/doc/envipe2026_presentacion_nacional.pdf#page=38).
 - Se retiraron las cifras estatales 2015–2025 al no poder contrastar el archivo original en esta revisión. Se representan con null, nunca con cero. La vista estatal no ofrece acumulados históricos.
-- No se publican identidades individuales ni alias. Los cinco casos previos se retiraron por falta de enlaces a fichas individuales verificables.
+- No se usan alias. Se incorporan 24 nombres de la sección «Los nombres» de [FrojiMX: recuento 2022](https://froji.mx/feminicidios-recuento-infierno-dolor-2022), por Frida Guerrera, publicado el 22 de febrero de 2023. Es una selección explícita, no la base completa. No se infieren entidad, municipio ni edad. Los casos anteriores siguen retirados.
+- Las fichas de los mapas Yo te nombro y Ellas Tienen Nombre no pudieron recuperarse en esta revisión. Se enlazan para consulta sin atribuirles registros importados.
+- Los nombres son referencias periodísticas independientes, representadas con contorno en la vista nacional desde 2022 y en un diálogo accesible con enlaces. No se suman a las cifras SESNSP. Archivo de referencias: recursos/nombres.json.
 - Cada punto es una unidad del conteo. Sus posiciones y conexiones son recursos gráficos, no ubicaciones ni relaciones reales. layoutGroup solo organiza el dibujo nacional, no atribuye entidad a un registro histórico.
 - La percepción sigue siendo nacional en todas las vistas y no corresponde a las víctimas del conteo.
 - Fuentes y fecha de revisión incluidas en recursos/data.json.
@@ -66,10 +68,10 @@ Al seleccionar una entidad, la cámara gráfica amplía 2,7 veces una región de
 ### Movimiento y percepción
 Atlas plano sin rotación ni perspectiva 3D. El pellizco y el desplazamiento del touchpad, o la rueda del mouse, controlan el zoom sobre el cursor. Al ampliar, arrastrar desplaza la red dentro de límites que evitan perderla fuera de pantalla. Las teclas +/− funcionan con la red enfocada; ↺ restablece la vista. Los pulsos y la animación de entrada se conservan. La mancha nace detrás del centro y atenúa los puntos sin ocultarlos.
 
-El tejido respira y se desplaza suavemente en 2D, sin perspectiva ni rotación. La pausa congela esta animación; movimiento reducido la desactiva. Los puntos no contienen nombres.
+El tejido respira y se desplaza suavemente en 2D, sin perspectiva ni rotación. La pausa congela esta animación; movimiento reducido la desactiva. Solo los contornos de la selección periodística contienen nombres con fuente.
 
 ### Lectura de puntos
-Las fichas indican año y alcance del agregado, sin nombres. El desglose por entidad solo se muestra para 2026. La consulta de un punto conserva la pausa del tejido.
+Las fichas agregadas indican año y alcance, sin nombres; los contornos muestran el nombre del recuento periodístico y un enlace al artículo. El desglose por entidad solo se muestra para 2026. La consulta de un punto conserva la pausa del tejido.
 
 ### Tercera pantalla: reflexión y proceso
 Desde «Reflexión», un botón negro con borde y texto rojos en la barra inferior del atlas, separado de «Fuentes» (borde blanco y fondo negro) se abre el cierre: reflexión completa, textura neuronal a baja opacidad y cuatro accesos circulares numerados con contorno blanco y halo rojo al interactuar. Cada círculo abre una ventana modal sobre la reflexión, que permanece visible detrás con desenfoque. Permite avanzar, retroceder y cerrar con ×, Escape o clic fuera; el foco vuelve al botón de origen. Los círculos retoman el lenguaje visual de los casos del atlas. Se mantienen Allteco y Mozaic Geo. En móvil, los círculos aparecen debajo de la lectura.
